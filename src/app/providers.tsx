@@ -4,12 +4,8 @@ import { useRef, useEffect, useState } from 'react';
 import { TonConnectUIProvider } from '@tonconnect/ui-react';
 import { Omniston, OmnistonProvider } from '@ston-fi/omniston-sdk-react';
 
-// Use a publicly hosted manifest URL that is guaranteed to be reachable
-// from the Tonkeeper extension (which validates the manifest server-side).
-// For local dev we use the same demo gist URL that STON.fi docs use.
-// Before deploying to production, replace with your own hosted manifest.
-const MANIFEST_URL =
-  'https://gist.githubusercontent.com/mrruby/243180339f492a052aefc7a666cb14ee/raw/tonconnect-manifest.json';
+// Use the local API route that dynamically generates the manifest with the correct URL
+const MANIFEST_URL = '/api/tonconnect-manifest';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const omnistonRef = useRef<Omniston | null>(null);
