@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: #060710;
+  color: #E8EAFF;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* Boost Tailwind base text sizes */
+.text-xs  { font-size: 0.8rem !important; }
+.text-sm  { font-size: 0.95rem !important; }
+.text-base{ font-size: 1.05rem !important; }
+.text-lg  { font-size: 1.15rem !important; }
+.text-xl  { font-size: 1.3rem !important; }
+.text-2xl { font-size: 1.6rem !important; }
+.text-3xl { font-size: 2rem !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0A0B14; }
+::-webkit-scrollbar-thumb { background: #1A1D35; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #0180FF44; }
+
+/* TonConnect button overrides */
+[data-tc-connect-button] {
+  background: linear-gradient(135deg, #0180FF, #7354F2) !important;
+  border-radius: 12px !important;
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Animated background mesh */
+.mesh-bg {
+  background: 
+    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(1, 128, 255, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 500px at 80% 80%, rgba(115, 84, 242, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 60% 30%, rgba(61, 177, 255, 0.04) 0%, transparent 60%);
+}
+
+/* Chat message animations */
+@keyframes messageSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-enter {
+  animation: messageSlide 0.3s ease-out forwards;
+}
+
+/* Typing indicator */
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+
+.typing-dot {
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Glow pulse for active swap */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(1, 128, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(1, 128, 255, 0.5), 0 0 60px rgba(115, 84, 242, 0.2); }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Grid overlay */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(26, 29, 53, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 29, 53, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
