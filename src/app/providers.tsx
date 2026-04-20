@@ -4,12 +4,10 @@ import { useRef, useEffect, useState } from 'react';
 import { TonConnectUIProvider } from '@tonconnect/ui-react';
 import { Omniston, OmnistonProvider } from '@ston-fi/omniston-sdk-react';
 
-// Use the local API route that dynamically generates the manifest with the correct URL
-const MANIFEST_URL = '/api/tonconnect-manifest';
-
 export function Providers({ children }: { children: React.ReactNode }) {
   const omnistonRef = useRef<Omniston | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [manifestUrl, setManifestUrl] = useState('');
 
   if (!omnistonRef.current) {
     omnistonRef.current = new Omniston({ apiUrl: 'wss://omni-ws.ston.fi' });
@@ -17,6 +15,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
+    setManifestUrl(`${window.location.origin}/api/tonconnect-manifest`);
 
     // Silence TonConnect analytics noise from dev error overlay
     const orig = console.error.bind(console);
@@ -47,7 +46,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <TonConnectUIProvider manifestUrl={MANIFEST_URL}>
+    <TonConnectUIProvider manifestUrl={manifestUrl}>
       <OmnistonProvider omniston={omnistonRef.current!}>
         {children}
       </OmnistonProvider>
